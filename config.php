@@ -1,10 +1,9 @@
 <?php
-// config.php — Configuración de conexión Railway MySQL
-define('DB_HOST',     'interchange.proxy.rlwy.net');
-define('DB_PORT',     23483);
-define('DB_USER',     'root');
-define('DB_PASS',     'hCagcydVnqAbFWGJDqaGILVVpFbdovry');
-define('DB_NAME',     'railway');
+define('DB_HOST', getenv('MYSQLHOST'));
+define('DB_PORT', getenv('MYSQLPORT') ?: 3306);
+define('DB_USER', getenv('MYSQLUSER'));
+define('DB_PASS', getenv('MYSQLPASSWORD'));
+define('DB_NAME', getenv('MYSQLDATABASE'));
 
 function getConnection() {
     $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME, DB_PORT);
